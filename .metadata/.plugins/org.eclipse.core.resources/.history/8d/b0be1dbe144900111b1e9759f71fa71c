@@ -1,0 +1,50 @@
+package org.naukri.stepdefinition;
+
+import org.naukri.resources.Commonactions;
+import org.openqa.selenium.By;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class NaukriSteps extends Commonactions {
+	
+	Commonactions c=new Commonactions();
+	
+	@Given("user launches browser")
+	public void user_launches_browser() {
+		Commonactions.launchingbrowser();
+	}
+
+	@Given("user launches naukri application")
+	public void user_launches_naukri_application() {
+		c.naukriLaunching();
+	}
+
+	@When("user fills name and mail id")
+	public void user_fills_name_and_mail_id() {
+		driver.findElement(By.cssSelector("a#register_Layer")).click();
+
+	}
+
+	@When("user creates password")
+	public void user_creates_password() {
+
+	}
+
+	@When("user fills mobile number")
+	public void user_fills_mobile_number() {
+
+	}
+
+	@Then("user gives work status")
+	public void user_gives_work_status() {
+
+	}
+
+	@Then("user completes the registration")
+	public void user_completes_the_registration() {
+
+	}
+
+}

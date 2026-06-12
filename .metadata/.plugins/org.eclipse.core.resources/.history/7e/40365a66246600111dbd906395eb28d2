@@ -1,0 +1,90 @@
+package org.amazon.stepdefinition;
+
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class TvPurchaseSteps {
+	static WebDriver driver;
+	
+	@Given("user launching browser")
+	public void user_launching_browser() throws InterruptedException {
+	    WebDriverManager.chromedriver().setup();
+	    driver=new ChromeDriver();
+	    driver.get("https://www.flipkart.com/");
+	    driver.manage().window().maximize();
+	   Thread.sleep(2000);
+	    driver.findElement(By.className("b3wTlE")).click();
+	}
+
+	@When("search tv")
+	public void search_tv() {
+		
+		WebElement element=driver.findElement(By.xpath("//input[@name='q'][1]"));
+		element.sendKeys("smart tv");
+		element.sendKeys(Keys.ENTER);
+	}
+
+	@When("choose brand")
+	public void choose_brand() {
+		WebElement element=driver.findElement(By.xpath("//img[@loading='eager'][1]"));
+		element.click();
+		
+	}
+
+	@Then("add into cart")
+	public void add_into_cart(io.cucumber.datatable.DataTable dataTable) {
+		WebElement element=driver.findElement(By.partialLinkText("Crystal 4K Infinity"));
+		System.out.println("Cost:" + (element.getText()));
+	}
+//	@When("user search mobiles by using one dim list")
+//	public void user_search_mobiles_by_using_one_dim_list(io.cucumber.datatable.DataTable dataTable) {
+//		List<String> asList= dataTable.asList();
+//		WebElement element=driver.findElement(By.name("q"));
+//		element.sendKeys(asList.get(0));
+//		element.sendKeys(Keys.ENTER);
+//	    driver.findElement(By.xpath("//img[@loading='eager'][1],'+asList.get(0)+'")).click();
+//		
+//		
+//	}
+	
+//	@When("user search tv")
+//	public void user_search_tv() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+//
+//	@When("user choose brand")
+//	public void user_choose_brand() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+
+//	@Then("user add into cart")
+//	public void user_add_into_cart() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+
+	
+
+//	@Then("user adding into cart")
+//	public void user_adding_into_cart() {
+//	    // Write code here that turns the phrase above into concrete actions
+//	    throw new io.cucumber.java.PendingException();
+//	}
+
+																																																											
+
+}

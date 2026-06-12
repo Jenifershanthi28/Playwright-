@@ -1,0 +1,69 @@
+package org.naukri.stepdefinition;
+
+import org.naukri.resources.Commonactions;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class NaukriSteps extends Commonactions {
+	
+	Commonactions c=new Commonactions();
+	
+	@Given("user launches browser")
+	public void user_launches_browser() {
+		Commonactions.launchingbrowser();
+	}
+
+	@Given("user launches naukri application")
+	public void user_launches_naukri_application() {
+		c.naukriLaunching();
+		driver.findElement(By.cssSelector("a#register_Layer")).click();
+
+	}
+
+	@When("user fills name and mail id")
+	public void user_fills_name_and_mail_id() {
+		WebElement name=driver.findElement(By.xpath("//input[contains(@placeholder,'What is your name?')]"));
+		name.sendKeys("Jenifer Shanthi J");
+//		name.sendKeys(Keys.ENTER);
+		WebElement mail=driver.findElement(By.id("email"));
+		mail.sendKeys("jeniferjohn289@gmail.com");
+		
+	}
+
+	@When("user creates password")
+	public void user_creates_password() {
+		WebElement password=driver.findElement(By.id("password"));
+		password.sendKeys("jeniferjohn289@gmail.com");
+		
+	}
+
+	@When("user fills mobile number")
+	public void user_fills_mobile_number() {
+		WebElement mobile=driver.findElement(By.id("mobile"));
+		mobile.sendKeys("9597292091");
+		
+
+	}
+
+	@Then("user gives work status")
+	public void user_gives_work_status() {
+
+		WebElement element=driver.findElement(By.xpath("//div[@class='focusable optionWrap  '][2]"));
+		JavascriptExecutor js = (JavascriptExecutor)driver;
+		js.executeScript("arguments[0].scrollIntoView(true)",element);
+		
+
+	}
+
+	@Then("user completes the registration")
+	public void user_completes_the_registration() {
+
+	}
+
+}
